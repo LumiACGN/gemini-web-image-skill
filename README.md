@@ -23,10 +23,10 @@ Clone directly (or copy/symlink `gemini-web-image/`) into your agent's global sk
 
 ```bash
 # Clone directly (macOS / Linux)
-git clone <repo-url> ~/.agents/skills/gemini-web-image
+git clone https://github.com/LumiACGN/gemini-web-image-skill.git ~/.agents/skills/gemini-web-image
 
 # Clone directly (Windows PowerShell)
-git clone <repo-url> "$HOME\.agents\skills\gemini-web-image"
+git clone https://github.com/LumiACGN/gemini-web-image-skill.git "$HOME\.agents\skills\gemini-web-image"
 
 # Or copy an existing folder (macOS / Linux)
 cp -r gemini-web-image ~/.agents/skills/gemini-web-image
