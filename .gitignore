@@ -1,0 +1,4 @@
+.tmp-test-assets/
+.DS_Store
+Thumbs.db
+*.tmp

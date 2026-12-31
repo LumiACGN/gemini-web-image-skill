@@ -1,0 +1,112 @@
+{
+  "url": "https://gemini.google.com/app",
+  "verifiedAt": "2026-12-31",
+  "notes": "Selectors prioritize semantic roles, aria-labels, data-test-id, and custom element tags verified on signed-in Angular/Luminous UI (en) with fallbacks for localized/signed-out shell (zh-CN).",
+  "selectors": {
+    "newChat": [
+      "nav[aria-label=\"Main actions menu\"] a[aria-label=\"New chat\"]",
+      "a[aria-label=\"New chat\"]",
+      "[data-test-id=\"new-chat-button\"]",
+      "a[href=\"/app\"]"
+    ],
+    "promptInput": [
+      "rich-textarea [contenteditable=\"true\"][role=\"textbox\"]",
+      "[data-test-id=\"prompt-input\"][role=\"textbox\"]",
+      "[role=\"textbox\"][contenteditable=\"true\"]"
+    ],
+    "submitButton": [
+      "button[aria-label=\"Send message\"]",
+      "form button[type=\"submit\"]",
+      "button.send-button"
+    ],
+    "imageToolMenu": [
+      "button[aria-label=\"Upload & tools\"]"
+    ],
+    "imageToolToggle": [
+      "[role=\"menuitemcheckbox\"]:has-text(\"Create image\")",
+      "mat-icon[data-mat-icon-name=\"image_create\"]"
+    ],
+    "generatingIndicator": [
+      "button[aria-label=\"Stop response\"]",
+      "generated-image.luma-veil-active",
+      "model-response thinking-overlay thinking-dots-animation"
+    ],
+    "generatedImage": [
+      "generated-image single-image button.image-button img.image.loaded[src^=\"blob:\"]",
+      "generated-image img.image.loaded",
+      "generated-image img[alt*=\"AI generated\"]"
+    ],
+    "overflowMenuButton": [
+      "generated-image generated-image-overflow-menu button[aria-label=\"More options\"]"
+    ],
+    "downloadMenuItem": [
+      "[role=\"menuitem\"]:has-text(\"Download\")"
+    ],
+    "copyMenuItem": [
+      "[role=\"menuitem\"]:has-text(\"Copy\")"
+    ],
+    "lightbox": {
+      "dialog": "[role=\"dialog\"][aria-label*=\"Lightbox\"]",
+      "moreOptions": "[role=\"dialog\"] button[aria-label=\"More options\"]",
+      "close": "[role=\"dialog\"] button[aria-label=\"Close\"]"
+    },
+    "nonBlockingPromoDismiss": [
+      "button:has-text(\"Dismiss\")"
+    ]
+  },
+  "interaction": {
+    "fillMethod": "Use .fill(prompt) directly on promptInput; avoid .click() on empty placeholder wrapper.",
+    "requiresImageToolToggle": false,
+    "toolToggleNote": "Plain prompt starting with \"Generate an image: ...\" triggers image generation directly.",
+    "requiresHoverForMenu": false,
+    "requiresLightboxForDownload": false
+  },
+  "wait": {
+    "stopButtonSelector": "button[aria-label=\"Stop response\"]",
+    "veilSelector": "generated-image.luma-veil-active",
+    "readyImageSelector": "generated-image img.image.loaded[src^=\"blob:\"]",
+    "assertNaturalWidthMin": 512,
+    "pollIntervalMs": 1000,
+    "timeoutMs": 90000,
+    "settleMs": 800
+  },
+  "download": {
+    "filenamePattern": "^Gemini_Generated_Image_[a-f0-9]+\\.(jpeg|jpg|png|webp)$",
+    "observedFormat": "jpeg",
+    "observedResolution": "2048x2048",
+    "clipboardFallback": {
+      "menuItem": "Copy",
+      "toastText": "Copied to clipboard",
+      "observedResolution": "1024x1024",
+      "observedFormat": "png",
+      "requiresPermissionPrompt": false,
+      "note": "Use Copy + --from-clipboard in sandboxed browser webviews where download permission pauses can interrupt Gemini's short-lived blob downloads."
+    }
+  },
+  "errors": {
+    "AUTH_REQUIRED": [
+      "a[href*=\"/signin\"]",
+      "button[aria-label*=\"输入菜单\"] + disabled tools",
+      "might be signed out",
+      "登录即可保存活动记录"
+    ],
+    "POLICY_BLOCKED": [
+      "can't generate that image",
+      "cannot create images",
+      "safety guidelines",
+      "unable to generate"
+    ],
+    "QUOTA_EXHAUSTED": [
+      "daily limit",
+      "reached your limit",
+      "quota",
+      "try again tomorrow",
+      "已达上限"
+    ],
+    "DOWNLOAD_INTERRUPTED": [
+      "DOWNLOAD_NEEDS_PERMISSION",
+      "interrupted",
+      "已中断"
+    ]
+  }
+}
